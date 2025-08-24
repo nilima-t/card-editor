@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --foreground-rgb: 17, 24, 39;
+    --background-rgb: 249, 250, 251;
+    --surface-rgb: 255, 255, 255;
+  }
+
+  .dark {
+    --foreground-rgb: 249, 250, 251;
+    --background-rgb: 17, 24, 39;
+    --surface-rgb: 31, 41, 55;
+  }
+
+  body {
+    @apply min-h-screen text-foreground-light dark:text-foreground-dark;
+    @apply bg-background-light dark:bg-background-dark;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  .konvajs-wrapper {
+    touch-action: none;
+  }
+
+  .konvajs-rotater {
+    background-color: #3B82F6 !important;
+    border: 2px solid white !important;
+    border-radius: 50% !important;
+    cursor: crosshair !important;
+    width: 12px !important;
+    height: 12px !important;
+    margin-top: -20px !important;
+  }
+
+  .konvajs-rotater:active {
+    background-color: #2563EB;
+  }
+
+  /* Add to your index.css */
+  .stage-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 1;
+  }
+
+  .stage-container > div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent;
+    pointer-events: auto !important;
+  }
+
+  canvas {
+    display: block !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stage-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Selection styles */
+  ::selection {
+    @apply bg-blue-500/20 text-blue-700 dark:text-blue-300;
+  }
+
+  .snap-to-grid .konvajs-content {
+    cursor: move;
+  }
+
+  .grid-container {
+    background-image: 
+      linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: var(--grid-size, 20px) var(--grid-size, 20px);
+  }
+
+  .dark .grid-container {
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+
+  .snap-to-grid .konvajs-content .konvajs-el {
+    transition: transform 0.1s ease-out;
+  }
+
+  .grid-size-select {
+    width: 80px;
+    margin-left: 8px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.875rem;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800;
+  }
+}
